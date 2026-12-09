@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink, GitFork, ArrowLeft, ArrowRight, Image as ImageIcon, ZoomIn, X, Rocket, ChevronRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
@@ -409,6 +409,7 @@ function ProjectCard({ t, project, index, onOpen }) {
     <button
       type="button"
       className="deck-card"
+      data-tour="project-card"
       style={{ '--accent': project.accent }}
       onClick={onOpen}
       aria-label={project.title}
@@ -469,7 +470,9 @@ export default function Projects() {
   const [cmsProjects, setCmsProjects] = useState(null);
   const [filter, setFilter] = useState('all');
   const [openKey, setOpenKey] = useState(null);
+  const [isClosing, setIsClosing] = useState(false);
   const [activeScreen, setActiveScreen] = useState(0);
+  const closeTimerRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -507,12 +510,44 @@ export default function Projects() {
   const active = openKey ? projects.find((p) => p.key === openKey) : null;
   const liveCount = projects.filter((p) => p.live).length;
 
-  const openDeck = (key) => { setOpenKey(key); setActiveScreen(0); };
+  const openDeck = (key) => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setIsClosing(false);
+    setOpenKey(key);
+    setActiveScreen(0);
+  };
+
+  const closeDeck = useCallback(() => {
+    if (!openKey || isClosing) return;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setOpenKey(null);
+      setIsClosing(false);
+      return;
+    }
+    setIsClosing(true);
+    closeTimerRef.current = setTimeout(() => {
+      setOpenKey(null);
+      setIsClosing(false);
+      closeTimerRef.current = null;
+    }, 200);
+  }, [openKey, isClosing]);
+
+  useEffect(() => () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+  }, []);
 
   // Modal: ESC tutup + kunci scroll latar
   useEffect(() => {
     if (!openKey) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') setOpenKey(null); };
+    const onKey = (e) => {
+      if (e.key === 'Escape' && !document.querySelector('.projects-lightbox')) {
+        closeDeck();
+      }
+    };
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -520,7 +555,7 @@ export default function Projects() {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
     };
-  }, [openKey]);
+  }, [openKey, closeDeck]);
 
   return (
     <div className="projects-page">
@@ -568,7 +603,7 @@ export default function Projects() {
           </header>
 
           {/* Filter navigation bar (space tabs) */}
-          <nav className="deck-filters" aria-label="Filter projects">
+          <nav className="deck-filters" data-tour="projects-filter" aria-label="Filter projects">
             <button
               type="button"
               className={`deck-tab mono ${filter === 'all' ? 'is-active' : ''}`}
@@ -600,11 +635,17 @@ export default function Projects() {
         </div>
       )}
 
-      {/* Modal drawer detail */}
+      {/* Modal popup detail */}
       {active && (
-        <div className="deck-modal" role="dialog" aria-modal="true" aria-label={active.title} onClick={() => setOpenKey(null)}>
+        <div
+          className={`deck-modal ${isClosing ? 'is-closing' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.title}
+          onClick={closeDeck}
+        >
           <div className="deck-modal-panel" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="deck-modal-close" onClick={() => setOpenKey(null)} aria-label="Tutup">
+            <button type="button" className="deck-modal-close" onClick={closeDeck} aria-label="Tutup">
               <X size={18} />
             </button>
             <DetailPanel

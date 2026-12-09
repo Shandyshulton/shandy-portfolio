@@ -271,5 +271,50 @@
   },
   "footer": {
     "tagline": "Building the web, one component at a time."
+  },
+  "tour": {
+    "trigger": "Tour",
+    "triggerTooltip": "Explore Features",
+    "next": "Next",
+    "prev": "Previous",
+    "done": "Done",
+    "steps": {
+      "hero": {
+        "title": "Quick Profile & CV",
+        "desc": "See a quick summary of my developer profile, download my CV, or click Get in Touch to reach out directly."
+      },
+      "skills": {
+        "title": "Interactive 3D Skills",
+        "desc": "Hover or click any skill badge below to light up its matching node in the interactive 3D background."
+      },
+      "stats": {
+        "title": "Key Highlights",
+        "desc": "A quick snapshot of completed projects, years of coding experience, tech stacks, and certifications."
+      },
+      "projectsFilter": {
+        "title": "Project Category Filters",
+        "desc": "Use these category tabs to filter and explore the web applications I have built."
+      },
+      "projectModal": {
+        "title": "Project Details & Gallery",
+        "desc": "Click any project card to open a detail popup with a screenshot gallery, key features, tech stack, and Live Demo link."
+      },
+      "education": {
+        "title": "Education Timeline",
+        "desc": "Follow my academic journey from SMK Telkom Jakarta to studying Computer Science at BINUS University."
+      },
+      "certifications": {
+        "title": "Certificates & Credentials",
+        "desc": "Click any hanging certificate card here to inspect its credential details and verification link."
+      },
+      "contact": {
+        "title": "Contact Form & Social Links",
+        "desc": "Want to collaborate or say hello? Send a message via this form or connect through GitHub, LinkedIn, and email."
+      },
+      "sharaLanguage": {
+        "title": "Shara AI & Language Switcher",
+        "desc": "Have any questions? Chat with Shara in the bottom-right corner, or switch between ID / EN anytime from the top bar."
+      }
+    }
   }
 }

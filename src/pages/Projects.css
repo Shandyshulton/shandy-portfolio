@@ -351,34 +351,56 @@
 /* Dark mode: hover tetap terang agar terbaca di latar gelap. */
 [data-theme="dark"] .deck-card:hover .deck-launch { color: #eaf6ff; }
 
-/* ─── Modal drawer detail ─────────────────────────────────────────────────── */
+/* ─── Modal popup detail ──────────────────────────────────────────────────── */
 
 .deck-modal {
   position: fixed;
   inset: 0;
   z-index: 240;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
   background: rgba(3, 7, 18, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  animation: deckFade 0.25s ease both;
+  animation: deckFade 0.22s ease both;
+}
+.deck-modal.is-closing {
+  animation: deckFadeOut 0.2s ease both;
 }
 @keyframes deckFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes deckFadeOut { from { opacity: 1; } to { opacity: 0; } }
 
 .deck-modal-panel {
   position: relative;
-  width: min(760px, 100%);
-  height: 100%;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 34px 30px 60px;
+  padding: 24px;
+  border-radius: 16px;
   background: var(--panel-bg-strong);
-  border-left: 1px solid rgba(56, 189, 248, 0.28);
-  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.6), 0 0 70px rgba(56, 189, 248, 0.12);
-  animation: deckSlide 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 70px rgba(56, 189, 248, 0.14);
+  animation: deckZoomIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-@keyframes deckSlide { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.deck-modal.is-closing .deck-modal-panel {
+  animation: deckZoomOut 0.2s cubic-bezier(0.4, 0, 1, 1) both;
+}
+@keyframes deckZoomIn {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes deckZoomOut {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to   { opacity: 0; transform: scale(0.95) translateY(8px); }
+}
+@media (min-width: 768px) {
+  .deck-modal { padding: 24px; }
+  .deck-modal-panel { padding: 32px; }
+}
 .deck-modal-panel::before {
   content: '';
   position: absolute;
@@ -389,10 +411,11 @@
     radial-gradient(520px 320px at 0% 100%, rgba(168, 85, 247, 0.12), transparent 62%);
 }
 .deck-modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 3;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-left: auto;
+  margin-bottom: -38px;
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -420,6 +443,7 @@
   justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
+  padding-right: 52px;
   padding-bottom: 20px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.16);
 }
@@ -783,10 +807,6 @@
   .projects-info-grid { grid-template-columns: 1fr; }
   .projects-slider-stage { height: 230px; }
   .projects-slide { flex-basis: 78%; }
-  .deck-modal-panel { width: 100%; border-left: none; border-top: 1px solid rgba(56, 189, 248, 0.28); }
-  .deck-modal { justify-content: center; align-items: flex-end; }
-  .deck-modal-panel { height: 92%; border-radius: 22px 22px 0 0; animation: deckSheet 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  @keyframes deckSheet { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

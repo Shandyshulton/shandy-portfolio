@@ -223,7 +223,7 @@ function CertDeck({ items, t }) {
 
   return (
     <>
-      <div className="clothesline">
+      <div className="clothesline" data-tour="certifications">
         <span className="clothesline-rope" aria-hidden="true" />
 
         <div className="clothesline-track" ref={trackRef}>
@@ -312,7 +312,7 @@ export default function Education() {
       <Reveal as="p" className="section-label">{t('education.sectionLabel')}</Reveal>
       <Reveal as="h1" delay={80} className="section-title">{t('education.title')}</Reveal>
 
-      <Reveal delay={120} className="orb-timeline">
+      <Reveal delay={120} className="orb-timeline" data-tour="education">
         {education.map((e, i) => {
           const desc = e.desc ?? t(e.descKey, { defaultValue: '' });
           const highlights = e.highlights ?? t(e.highlightsKey, { returnObjects: true, defaultValue: [] });

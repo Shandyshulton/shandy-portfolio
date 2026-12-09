@@ -255,7 +255,7 @@ export default function Home() {
             <p className="hero-bio" dangerouslySetInnerHTML={{ __html: t('home.bio') }} />
           )}
 
-          <div className="hero-actions">
+          <div className="hero-actions" data-tour="hero-card">
             <a href="/CV_Shandy.pdf" download className="btn btn-primary">
               <Download size={16} />
               {t('home.downloadCV')}
@@ -296,7 +296,7 @@ export default function Home() {
               <span className="orbit-pill-dot orbit-pill-dot--red" />Laravel
             </span>
 
-            <div className="telemetry-card">
+            <div className="telemetry-card" data-tour="hero-card">
               <div className="telemetry-head">
                 <span className="telemetry-dots"><i /><i /><i /></span>
                 <span className="telemetry-file mono">telemetry.ts</span>
@@ -322,7 +322,7 @@ export default function Home() {
 
       {/* ── Skills: 2-column glass deck (Full Width) ── */}
       <section className="skills" id="skills">
-        <div className="skills-panel">
+        <div className="skills-panel" data-tour="skills">
           <div className="skills-head">
             <h2 className="skills-title">{t('home.skills.title')}</h2>
             <p className="skills-hint">{noHover ? t('home.skills.hintTouch') : t('home.skills.hint')}</p>
@@ -358,7 +358,7 @@ export default function Home() {
             <p className="about-p">{homeContent.about_paragraph_1 || t('home.about.p1')}</p>
             <p className="about-p">{homeContent.about_paragraph_2 || t('home.about.p2')}</p>
 
-            <div className="about-metrics">
+            <div className="about-metrics" data-tour="stats">
               {metrics.map((stat) => (
                 <div className="metric-card glass" key={stat.label}>
                   <span className="metric-num">{stat.num}</span>

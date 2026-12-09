@@ -127,6 +127,48 @@
   color: var(--accent);
 }
 
+/* ── Guided Tour trigger ── */
+.tour-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--glass-border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+.tour-btn:hover {
+  border-color: #14b8a6;
+  color: #14b8a6;
+  background: rgba(20, 184, 166, 0.08);
+}
+.tour-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.tour-btn:hover .tour-label {
+  color: #14b8a6;
+}
+@media (max-width: 640px) {
+  .tour-btn {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .tour-label {
+    display: none;
+  }
+}
+
 .theme-btn {
   width: 38px;
   height: 38px;

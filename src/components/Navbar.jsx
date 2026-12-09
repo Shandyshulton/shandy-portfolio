@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X, Compass } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { changeLanguage } from '../i18n/index.js';
 import './Navbar.css';
@@ -117,9 +117,25 @@ export default function Navbar({ theme, toggleTheme }) {
         </div>
 
         <div className="navbar-actions">
+          {/* Guided Tour Trigger */}
+          <button
+            type="button"
+            className="tour-btn"
+            onClick={() => {
+              setMenuOpen(false);
+              window.dispatchEvent(new CustomEvent('start-guided-tour'));
+            }}
+            aria-label={t('tour.triggerTooltip')}
+            title={t('tour.triggerTooltip')}
+          >
+            <Compass size={16} />
+            <span className="tour-label">{t('tour.trigger')}</span>
+          </button>
+
           {/* Language Toggle */}
           <button
             className="lang-btn"
+            data-tour="lang"
             onClick={() => changeLanguage(currentLang === 'en' ? 'id' : 'en')}
             aria-label="Toggle language"
             title={currentLang === 'en' ? 'Switch to Indonesian' : 'Switch to English'}

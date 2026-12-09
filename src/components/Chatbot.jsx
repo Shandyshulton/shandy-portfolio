@@ -239,6 +239,7 @@ export default function Chatbot() {
 
       <button
         className={`chatbot-toggle ${isOpen ? 'chatbot-toggle--active' : ''}`}
+        data-tour="shara"
         onClick={() => setIsOpen((p) => !p)}
         aria-label={isOpen ? t('chat.close') : t('chat.open')}
       >

@@ -88,7 +88,7 @@ export default function Contact() {
         </span>
       </Reveal>
 
-      <Reveal delay={140} className="contact-deck">
+      <Reveal delay={140} className="contact-deck" data-tour="contact">
         {/* ── Kolom kiri: kanal komunikasi ── */}
         <div className="contact-info">
           <p className="contact-intro">

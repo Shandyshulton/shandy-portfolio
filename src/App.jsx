@@ -7,6 +7,7 @@ import ScrollTopButton from './components/ScrollTopButton';
 import ParallaxBackdrop from './components/ParallaxBackdrop';
 import Background from './background/Background';
 import SpaceShuttle from './components/SpaceShuttle';
+import GuidedTour from './components/GuidedTour';
 import Home from './pages/Home';
 import './index.css';
 
@@ -126,7 +127,7 @@ export default function App() {
     let idleId;
     const trigger = () => setChatReady(true);
 
-    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'start-guided-tour'];
     events.forEach((e) => window.addEventListener(e, trigger, { once: true, passive: true }));
 
     if ('requestIdleCallback' in window) {
@@ -152,6 +153,7 @@ export default function App() {
       <ParallaxBackdrop />
       <RouteTransitionLoader />
       <Layout theme={theme} toggleTheme={toggleTheme} />
+      <GuidedTour />
       {chatReady && (
         <Suspense fallback={null}>
           <Chatbot />

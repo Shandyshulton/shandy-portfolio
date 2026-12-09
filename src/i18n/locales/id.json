@@ -271,5 +271,50 @@
   },
   "footer": {
     "tagline": "Membangun web, satu komponen dalam satu waktu."
+  },
+  "tour": {
+    "trigger": "Tur Fitur",
+    "triggerTooltip": "Jelajahi Fitur (Mode Berjelajah)",
+    "next": "Lanjut",
+    "prev": "Kembali",
+    "done": "Selesai",
+    "steps": {
+      "hero": {
+        "title": "Profil Singkat & CV",
+        "desc": "Lihat ringkasan profil developer, unduh CV, atau langsung klik Hubungi Saya untuk terhubung."
+      },
+      "skills": {
+        "title": "Keahlian & Latar 3D Interaktif",
+        "desc": "Arahkan kursor atau klik salah satu keahlian di bawah ini untuk melihat node teknologi tersebut menyala langsung di latar 3D."
+      },
+      "stats": {
+        "title": "Ringkasan Pencapaian",
+        "desc": "Bagian ini merangkum jumlah proyek yang sudah dibuat, lama pengalaman coding, teknologi yang dikuasai, dan sertifikasi."
+      },
+      "projectsFilter": {
+        "title": "Filter Kategori Proyek",
+        "desc": "Gunakan tombol filter di sini untuk menyaring dan melihat daftar proyek berdasarkan kategorinya."
+      },
+      "projectModal": {
+        "title": "Detail Proyek & Galeri",
+        "desc": "Klik kartu proyek mana saja untuk membuka pop-up berisi galeri screenshot, fitur utama, teknologi yang dipakai, dan link demo."
+      },
+      "education": {
+        "title": "Riwayat Pendidikan",
+        "desc": "Lihat perjalanan pendidikan dari SMK Telkom Jakarta hingga kuliah Ilmu Komputer di BINUS University."
+      },
+      "certifications": {
+        "title": "Sertifikat & Kredensial",
+        "desc": "Klik salah satu kartu sertifikat yang menggantung ini untuk melihat detail kredensial dan tautan verifikasinya."
+      },
+      "contact": {
+        "title": "Kirim Pesan & Media Sosial",
+        "desc": "Ingin berdiskusi atau bekerja sama? Kirim pesan lewat form ini atau hubungi langsung melalui GitHub, LinkedIn, dan email."
+      },
+      "sharaLanguage": {
+        "title": "Asisten AI Shara & Ganti Bahasa",
+        "desc": "Masih ada pertanyaan? Tanya langsung ke Shara di pojok kanan bawah, atau ganti bahasa ID / EN kapan saja lewat tombol di atas."
+      }
+    }
   }
 }
