@@ -120,7 +120,12 @@ export default function Home() {
   const settings = useCmsSettings();
   const profile = settings.general.profile;
   const homeContent = settings.home.content;
-  const [stats, setStats] = useState({ projects: '3+', certs: '3' });
+  const [stats, setStats] = useState({
+    projects: '3+',
+    years: '2+',
+    stacks: `${STACK_FLAT.length}`,
+    certs: '3',
+  });
 
   const nameParts = useMemo(() => profile.name.split(' ').filter(Boolean), [profile.name]);
   const roleText = profile.headline || t('home.role');
@@ -185,8 +190,18 @@ export default function Home() {
         .then((data) => {
           if (!active || !data) return;
           setStats({
-            projects: typeof data.projects === 'number' ? `${data.projects}+` : '3+',
-            certs: typeof data.certifications === 'number' ? String(data.certifications) : '3',
+            projects: typeof data.projects === 'number' ? `${data.projects}+` : (data.projects ?? '3+'),
+            years: typeof data.years_coding === 'number'
+              ? `${data.years_coding}+`
+              : typeof data.years === 'number'
+                ? `${data.years}+`
+                : (data.years_coding ?? data.years ?? '2+'),
+            stacks: typeof data.tech_stacks === 'number'
+              ? `${data.tech_stacks}+`
+              : typeof data.stacks === 'number'
+                ? `${data.stacks}+`
+                : (data.tech_stacks ?? data.stacks ?? `${STACK_FLAT.length}`),
+            certs: typeof data.certifications === 'number' ? String(data.certifications) : (data.certifications ?? '3'),
           });
         })
         .catch(() => { /* biarkan nilai default */ });
@@ -212,8 +227,8 @@ export default function Home() {
 
   const metrics = [
     { num: stats.projects, label: t('home.about.stats.projects') },
-    { num: '2+', label: t('home.about.stats.years') },
-    { num: '5+', label: t('home.about.stats.stacks') },
+    { num: homeContent.years_coding || stats.years, label: t('home.about.stats.years') },
+    { num: homeContent.tech_stacks || stats.stacks, label: t('home.about.stats.stacks') },
     { num: stats.certs, label: t('home.about.stats.certs') },
   ];
 
