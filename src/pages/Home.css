@@ -496,6 +496,11 @@ html[data-prepainted] .name-ch { animation: none; }
 /* ── Responsif ────────────────────────────────────────────── */
 @media (min-width: 768px) {
   .skills-deck { grid-template-columns: 1fr 1fr; }
+  .skills-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .skills-deck { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .skills-card:last-child:nth-child(odd) { grid-column: auto; }
 }
 @media (min-width: 640px) {
   .about-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }

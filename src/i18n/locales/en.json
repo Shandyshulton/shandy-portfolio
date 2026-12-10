@@ -20,7 +20,8 @@
       "hint": "Hover a skill and its node lights up in the 3D scene.",
       "hintTouch": "Tap a skill and its node lights up in the 3D scene.",
       "frontend": "Frontend",
-      "backend": "Backend & tools"
+      "backend": "Backend & Database",
+      "others": "Tools & Others"
     },
     "about": {
       "label": "About Me",
@@ -280,40 +281,44 @@
     "done": "Done",
     "steps": {
       "hero": {
-        "title": "Quick Profile & CV",
-        "desc": "See a quick summary of my developer profile, download my CV, or click Get in Touch to reach out directly."
+        "title": "Profile & CV",
+        "desc": "View my profile summary, download my CV, or click Get in Touch."
       },
       "skills": {
-        "title": "Interactive 3D Skills",
-        "desc": "Hover or click any skill badge below to light up its matching node in the interactive 3D background."
+        "title": "3D Skills & Stack",
+        "desc": "Hover or click any skill across Frontend, Backend, or Tools to light up its 3D node."
       },
       "stats": {
         "title": "Key Highlights",
-        "desc": "A quick snapshot of completed projects, years of coding experience, tech stacks, and certifications."
+        "desc": "Displays total projects, coding experience, tech stacks, and certifications."
       },
       "projectsFilter": {
-        "title": "Project Category Filters",
-        "desc": "Use these category tabs to filter and explore the web applications I have built."
+        "title": "Project Filters",
+        "desc": "Filter the project showcase by category."
       },
       "projectModal": {
-        "title": "Project Details & Gallery",
-        "desc": "Click any project card to open a detail popup with a screenshot gallery, key features, tech stack, and Live Demo link."
+        "title": "Project Details",
+        "desc": "Click any project card to view its screenshot gallery, features, stack, and live demo."
       },
       "education": {
         "title": "Education Timeline",
-        "desc": "Follow my academic journey from SMK Telkom Jakarta to studying Computer Science at BINUS University."
+        "desc": "Follow my academic path from SMK Telkom Jakarta to BINUS University."
       },
       "certifications": {
-        "title": "Certificates & Credentials",
-        "desc": "Click any hanging certificate card here to inspect its credential details and verification link."
+        "title": "Certificates",
+        "desc": "Click any certificate card to inspect its credential details and verification link."
       },
       "contact": {
-        "title": "Contact Form & Social Links",
-        "desc": "Want to collaborate or say hello? Send a message via this form or connect through GitHub, LinkedIn, and email."
+        "title": "Contact & Socials",
+        "desc": "Send a message via the form or connect via GitHub, LinkedIn, and email."
       },
-      "sharaLanguage": {
-        "title": "Shara AI & Language Switcher",
-        "desc": "Have any questions? Chat with Shara in the bottom-right corner, or switch between ID / EN anytime from the top bar."
+      "shara": {
+        "title": "Shara AI Assistant",
+        "desc": "Ask Shara in the bottom-right corner anytime about my profile, projects, and experience."
+      },
+      "language": {
+        "title": "Language Switcher (ID / EN)",
+        "desc": "Switch the website language between Indonesian and English anytime."
       }
     }
   }

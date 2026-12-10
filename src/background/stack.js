@@ -5,11 +5,12 @@ export const STACK_GROUPS = [
     items: [
       { id: 'react', label: 'React.js', color: '#61dafb' },
       { id: 'next', label: 'Next.js', color: '#1c00bb' },
+      { id: 'inertia', label: 'Inertia.js', color: '#9553e9' },
+      { id: 'ts', label: 'TypeScript', color: '#3178c6' },
       { id: 'js', label: 'JavaScript', color: '#f7df1e' },
+      { id: 'vanilla-js', label: 'Vanilla JS', color: '#facc15' },
       { id: 'tailwind', label: 'Tailwind CSS', color: '#38bdf8' },
-      { id: 'vite', label: 'Vite', color: '#a78bfa' },
-      { id: 'bootstrap', label: 'Bootstrap', color: '#a970ff' },
-      { id: 'html', label: 'HTML & CSS', color: '#ff7a45' },
+      { id: 'html', label: 'HTML', color: '#ff7a45' },
     ],
   },
   {
@@ -19,8 +20,20 @@ export const STACK_GROUPS = [
       { id: 'go', label: 'Golang', color: '#00c4e0' },
       { id: 'php', label: 'PHP', color: '#8f9bd6' },
       { id: 'mysql', label: 'MySQL', color: '#f5a524' },
-      { id: 'rest', label: 'REST API', color: '#5eead4' },
+      { id: 'postgresql', label: 'PostgreSQL', color: '#336791' },
+      { id: 'supabase', label: 'Supabase', color: '#3ecf8e' },
+    ],
+  },
+  {
+    id: 'others',
+    items: [
+      { id: 'docker', label: 'Docker', color: '#2496ed' },
+      { id: 'vercel', label: 'Vercel', color: '#e2e8f0' },
+      { id: 'github', label: 'GitHub', color: '#a78bfa' },
+      { id: 'gitlab', label: 'GitLab', color: '#fc6d26' },
       { id: 'figma', label: 'Figma', color: '#f472b6' },
+      { id: 'jira', label: 'Jira', color: '#2684ff' },
+      { id: 'ms-office', label: 'Microsoft Office', color: '#eb3c00' },
     ],
   },
 ];

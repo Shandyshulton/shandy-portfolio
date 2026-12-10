@@ -186,11 +186,21 @@ export default function GuidedTour() {
       },
       {
         route: null,
-        element: () => findVisibleTourElement('shara', '[data-tour="lang"]'),
+        element: () => findVisibleTourElement('shara', '.chatbot-root'),
         popover: {
-          title: tr('tour.steps.sharaLanguage.title'),
-          description: tr('tour.steps.sharaLanguage.desc'),
+          title: tr('tour.steps.shara.title'),
+          description: tr('tour.steps.shara.desc'),
           side: 'left',
+          align: 'end',
+        },
+      },
+      {
+        route: null,
+        element: () => findVisibleTourElement('lang', '.lang-btn'),
+        popover: {
+          title: tr('tour.steps.language.title'),
+          description: tr('tour.steps.language.desc'),
+          side: 'bottom',
           align: 'end',
         },
       },

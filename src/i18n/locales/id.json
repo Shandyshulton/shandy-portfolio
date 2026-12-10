@@ -20,7 +20,8 @@
       "hint": "Arahkan kursor ke skill, node-nya menyala di scene 3D.",
       "hintTouch": "Ketuk sebuah skill dan node-nya menyala di scene 3D.",
       "frontend": "Frontend",
-      "backend": "Backend & tools"
+      "backend": "Backend & Database",
+      "others": "Tools & Lainnya"
     },
     "about": {
       "label": "Tentang Saya",
@@ -280,40 +281,44 @@
     "done": "Selesai",
     "steps": {
       "hero": {
-        "title": "Profil Singkat & CV",
-        "desc": "Lihat ringkasan profil developer, unduh CV, atau langsung klik Hubungi Saya untuk terhubung."
+        "title": "Profil & CV",
+        "desc": "Lihat ringkasan profil, unduh CV, atau klik Hubungi Saya."
       },
       "skills": {
-        "title": "Keahlian & Latar 3D Interaktif",
-        "desc": "Arahkan kursor atau klik salah satu keahlian di bawah ini untuk melihat node teknologi tersebut menyala langsung di latar 3D."
+        "title": "Keahlian & Latar 3D",
+        "desc": "Pilih skill di Frontend, Backend, atau Tools untuk menyalakan node di latar 3D."
       },
       "stats": {
         "title": "Ringkasan Pencapaian",
-        "desc": "Bagian ini merangkum jumlah proyek yang sudah dibuat, lama pengalaman coding, teknologi yang dikuasai, dan sertifikasi."
+        "desc": "Menampilkan total proyek, pengalaman coding, tech stack, dan sertifikasi."
       },
       "projectsFilter": {
-        "title": "Filter Kategori Proyek",
-        "desc": "Gunakan tombol filter di sini untuk menyaring dan melihat daftar proyek berdasarkan kategorinya."
+        "title": "Filter Proyek",
+        "desc": "Saring daftar proyek berdasarkan kategori yang tersedia."
       },
       "projectModal": {
-        "title": "Detail Proyek & Galeri",
-        "desc": "Klik kartu proyek mana saja untuk membuka pop-up berisi galeri screenshot, fitur utama, teknologi yang dipakai, dan link demo."
+        "title": "Detail Proyek",
+        "desc": "Klik kartu proyek untuk melihat galeri screenshot, fitur, tech stack, dan demo."
       },
       "education": {
         "title": "Riwayat Pendidikan",
-        "desc": "Lihat perjalanan pendidikan dari SMK Telkom Jakarta hingga kuliah Ilmu Komputer di BINUS University."
+        "desc": "Lihat perjalanan pendidikan dari SMK Telkom Jakarta hingga BINUS University."
       },
       "certifications": {
-        "title": "Sertifikat & Kredensial",
-        "desc": "Klik salah satu kartu sertifikat yang menggantung ini untuk melihat detail kredensial dan tautan verifikasinya."
+        "title": "Sertifikat",
+        "desc": "Klik kartu sertifikat untuk melihat detail kredensial dan tautan verifikasi."
       },
       "contact": {
-        "title": "Kirim Pesan & Media Sosial",
-        "desc": "Ingin berdiskusi atau bekerja sama? Kirim pesan lewat form ini atau hubungi langsung melalui GitHub, LinkedIn, dan email."
+        "title": "Kontak & Sosial Media",
+        "desc": "Kirim pesan langsung lewat form atau hubungi melalui GitHub, LinkedIn, dan email."
       },
-      "sharaLanguage": {
-        "title": "Asisten AI Shara & Ganti Bahasa",
-        "desc": "Masih ada pertanyaan? Tanya langsung ke Shara di pojok kanan bawah, atau ganti bahasa ID / EN kapan saja lewat tombol di atas."
+      "shara": {
+        "title": "Asisten AI Shara",
+        "desc": "Tanya Shara di pojok kanan bawah kapan saja seputar profil, proyek, dan pengalaman."
+      },
+      "language": {
+        "title": "Pengubah Bahasa (ID / EN)",
+        "desc": "Ganti bahasa tampilan website antara Indonesia dan Inggris kapan saja."
       }
     }
   }

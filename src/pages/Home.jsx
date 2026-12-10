@@ -241,6 +241,7 @@ export default function Home() {
   const groupLabels = {
     frontend: t('home.skills.frontend'),
     backend: t('home.skills.backend'),
+    others: t('home.skills.others'),
   };
 
   const metrics = [
