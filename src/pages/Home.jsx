@@ -86,6 +86,7 @@ function SplitName({ parts }) {
 
 function StackChip({ item }) {
   const active = useStackUi((s) => s.hovered === item.id);
+  const [imgFailed, setImgFailed] = useState(false);
   const pick = () => {
     // Tap = pilih (tap lagi = lepas). Mouse tetap pakai hover.
     setUi({ hovered: getUi().hovered === item.id ? null : item.id });
@@ -108,7 +109,21 @@ function StackChip({ item }) {
         onClick={(e) => e.detail !== 0 && e.nativeEvent.pointerType !== 'mouse' && pick()}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick())}
       >
-        <span className="stack-chip-dot" aria-hidden="true" />
+        {item.icon && !imgFailed ? (
+          <img
+            src={item.icon}
+            alt=""
+            aria-hidden="true"
+            className={`stack-chip-icon ${item.invertOnDark ? 'stack-chip-icon--invert' : ''}`}
+            width={16}
+            height={16}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <span className="stack-chip-dot" aria-hidden="true" />
+        )}
         {item.label}
       </span>
     </li>

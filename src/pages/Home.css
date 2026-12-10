@@ -373,6 +373,16 @@ html[data-prepainted] .name-ch { animation: none; }
   transform: translateY(-2px);
   box-shadow: 0 0 18px color-mix(in srgb, var(--chip) 45%, transparent);
 }
+.stack-chip-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+[data-theme="dark"] .stack-chip-icon--invert {
+  filter: invert(1);
+}
 .stack-chip-dot {
   width: 8px;
   height: 8px;
