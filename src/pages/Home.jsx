@@ -186,25 +186,43 @@ export default function Home() {
     // Statistik "About" berada di bawah fold dan sudah punya nilai default,
     // jadi fetch-nya ditunda sampai browser idle agar tidak menghalangi hero (LCP).
     const loadStats = () => {
-      fetchCms('/public/stats')
-        .then((data) => {
-          if (!active || !data) return;
-          setStats({
-            projects: typeof data.projects === 'number' ? `${data.projects}+` : (data.projects ?? '3+'),
-            years: typeof data.years_coding === 'number'
-              ? `${data.years_coding}+`
-              : typeof data.years === 'number'
-                ? `${data.years}+`
-                : (data.years_coding ?? data.years ?? '2+'),
-            stacks: typeof data.tech_stacks === 'number'
-              ? `${data.tech_stacks}+`
-              : typeof data.stacks === 'number'
-                ? `${data.stacks}+`
-                : (data.tech_stacks ?? data.stacks ?? `${STACK_FLAT.length}`),
-            certs: typeof data.certifications === 'number' ? String(data.certifications) : (data.certifications ?? '3'),
-          });
-        })
-        .catch(() => { /* biarkan nilai default */ });
+      Promise.allSettled([
+        fetchCms('/public/stats'),
+        fetchCms('/public/projects'),
+        fetchCms('/public/certifications'),
+      ]).then(([statsRes, projectsRes, certsRes]) => {
+        if (!active) return;
+        const statsData = statsRes.status === 'fulfilled' && statsRes.value ? statsRes.value : {};
+        const projectsList = projectsRes.status === 'fulfilled' && Array.isArray(projectsRes.value)
+          ? projectsRes.value
+          : null;
+        const certsList = certsRes.status === 'fulfilled' && Array.isArray(certsRes.value)
+          ? certsRes.value
+          : null;
+
+        setStats({
+          projects: projectsList !== null
+            ? `${projectsList.length}+`
+            : typeof statsData.projects === 'number'
+              ? `${statsData.projects}+`
+              : (statsData.projects ?? '3+'),
+          years: typeof statsData.years_coding === 'number'
+            ? `${statsData.years_coding}+`
+            : typeof statsData.years === 'number'
+              ? `${statsData.years}+`
+              : (statsData.years_coding ?? statsData.years ?? '2+'),
+          stacks: typeof statsData.tech_stacks === 'number'
+            ? `${statsData.tech_stacks}+`
+            : typeof statsData.stacks === 'number'
+              ? `${statsData.stacks}+`
+              : (statsData.tech_stacks ?? statsData.stacks ?? `${STACK_FLAT.length}`),
+          certs: certsList !== null
+            ? String(certsList.length)
+            : typeof statsData.certifications === 'number'
+              ? String(statsData.certifications)
+              : (statsData.certifications ?? '3'),
+        });
+      });
     };
 
     if ('requestIdleCallback' in window) {
